@@ -1,4 +1,40 @@
-# Encrypted Task Manager (Terminal-Based) 
+# Encrypted Task Manager
+
+This repository now includes a browser-based demo that can be deployed as a Java web app, as well as the original terminal application.
+
+## Live Demo Web App
+
+The browser demo recreates the original black terminal interface and command prompt. It is served by Spring Boot and ready to deploy to Render using the included `Dockerfile`.
+
+### Run locally
+
+* Java 21 or higher
+* Maven 3.9 or higher
+
+```powershell
+mvn spring-boot:run
+```
+
+Open `http://localhost:8080`.
+
+### Deploy to Render
+
+1. Push this repository to GitHub.
+2. In Render, create a **New Web Service** and connect this repository.
+3. Select **Docker** as the runtime and deploy.
+4. Once the service is live, copy its HTTPS URL into your portfolio's demo-link field.
+
+Render builds the app from the repository's `Dockerfile` and supplies the `PORT` environment variable automatically.
+
+### Demo privacy
+
+The web demo does not send tasks or passphrases to the server. It encrypts task data in the browser with AES-GCM and stores the ciphertext in that browser's local storage. Each browser has its own vault; a visitor needs their passphrase to unlock it. The passphrase cannot be recovered, and clearing site data removes the vault. The original terminal app's XOR encryption is separate and should not be treated as secure encryption.
+
+At the terminal prompt, run `xor-demo` to try the original repeated-key XOR transform on sample text. The demo only displays a Base64 result and its decoded text; it does not save the sample or use XOR for task data. This demonstrates the learning experiment while keeping AES-GCM as the only vault encryption.
+
+## Original Terminal App
+
+A lightweight, Java-based terminal application designed to manage your daily activities. It stores tasks in a local `.txt` file.
 
 A lightweight, Java-based terminal application designed to manage your daily activities with a focus on privacy. This application stores your tasks in a local `.txt` file, but uses encryption to ensure your data remains unreadable to anyone opening the file directly.
 

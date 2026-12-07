@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <title>Encrypted Task Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<main class="terminal" aria-label="Task Manager terminal">
+    <div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div>
+    <form id="terminal-form" class="terminal-input-line" autocomplete="off">
+        <label id="prompt-label" for="terminal-input"></label>
+        <input id="terminal-input" type="password" autocomplete="new-password" spellcheck="false" autofocus>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+:root {
+    color-scheme: dark;
+    font-family: Consolas, "Courier New", monospace;
+    background: #080808;
+    color: #e8e8e8;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+    background: #080808;
+}
+
+.terminal {
+    min-height: 100vh;
+    padding: 4px;
+    background: #080808;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.terminal-output {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.terminal-line,
+.terminal-input-line {
+    min-height: 1.2em;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.terminal-input-line {
+    display: flex;
+    align-items: baseline;
+    flex: none;
+}
+
+.terminal-input-line label {
+    flex: none;
+    white-space: pre-wrap;
+}
+
+.terminal-input-line input {
+    min-width: 0;
+    flex: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: transparent;
+    color: #e8e8e8;
+    font: inherit;
+    line-height: inherit;
+    caret-color: #e8e8e8;
+}
+
+.terminal-input-line input:focus {
+    outline: 0;
+}
+
+.yellow {
+    color: #ffff55;
+}
+
+.green {
+    color: #55ff55;
+}
+
+.red {
+    color: #ff5555;
+}
+
+@media (max-width: 600px) {
+    .terminal {
+        padding: 6px;
+        font-size: 13px;
+    }
+}
